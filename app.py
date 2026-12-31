@@ -60,6 +60,11 @@ def pindah_halaman(nama_halaman):
 st.markdown("""
 <style>
 
+/* Sembunyikan header bawaan Streamlit yang nutupin konten di mobile */
+header[data-testid="stHeader"] {
+    display: none !important;
+}
+
 /* BACKGROUND */
 
 .stApp {
@@ -70,11 +75,11 @@ st.markdown("""
     color: #754b5b;
 }
 
-/* Beri ruang atas lebih supaya header tidak terpotong */
+/* Ruang atas cukup supaya caption tidak terpotong */
 
 .block-container {
     max-width: 880px;
-    padding-top: 2.6rem !important;
+    padding-top: 3.5rem !important;
     padding-bottom: 3rem;
 }
 
@@ -220,7 +225,7 @@ hr {
     .block-container {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
-        padding-top: 2.2rem !important;
+        padding-top: 3.2rem !important;
     }
 
     h1 {
@@ -258,7 +263,17 @@ hr {
 # =====================================================
 
 st.markdown(
+    '<div style="height: 10px;"></div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
     '<p class="header-caption">♡ A Little Birthday Surprise ♡</p>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div style="height: 6px;"></div>',
     unsafe_allow_html=True
 )
 
@@ -291,7 +306,6 @@ halaman = [
     "Make a Wish"
 ]
 
-# Di layar sempit, 4 kolom tetap dipaksa sejajar supaya tidak menumpuk jelek
 kolom_nav = st.columns(4, gap="small")
 
 for kolom, nama in zip(kolom_nav, halaman):
