@@ -70,9 +70,11 @@ st.markdown("""
     color: #754b5b;
 }
 
+/* Beri ruang atas lebih supaya header tidak terpotong */
+
 .block-container {
     max-width: 880px;
-    padding-top: 1.6rem;
+    padding-top: 2.6rem !important;
     padding-bottom: 3rem;
 }
 
@@ -88,26 +90,28 @@ p, li {
     color: #795766;
 }
 
-/* HEADER CAPTION — dibuat jelas & terbaca */
+/* HEADER CAPTION — jelas, kontras, tidak hilang */
 
 .header-caption {
     display: block;
     width: fit-content;
-    margin: 0 auto 0.4rem auto;
-    padding: 7px 18px;
+    margin: 0 auto 0.6rem auto;
+    padding: 8px 20px;
     text-align: center;
-    color: #8a3f5e;
+    color: #6f2d49;
     background: #fffafd;
-    border: 1.5px dashed #e2a7bd;
+    border: 1.8px dashed #d98fa9;
     border-radius: 999px;
     font-size: 12px;
     letter-spacing: 2.5px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
-    box-shadow: 0 2px 0 rgba(226, 167, 189, 0.35);
+    box-shadow: 0 2px 0 rgba(217, 143, 169, 0.45);
+    position: relative;
+    z-index: 2;
 }
 
-/* TOMBOL — gaya handmade, tidak seragam */
+/* TOMBOL — gaya handmade */
 
 .stButton > button {
     background: #fffdf9;
@@ -136,7 +140,7 @@ p, li {
     box-shadow: 1px 1px 0 rgba(227, 169, 190, 0.5);
 }
 
-/* Variasi tombol navigasi biar tidak seragam */
+/* Variasi tombol navigasi */
 
 div[data-testid="stHorizontalBlock"] .stButton:nth-child(1) > button {
     border-radius: 18px 12px 20px 14px;
@@ -214,9 +218,9 @@ hr {
 @media (max-width: 600px) {
 
     .block-container {
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-top: 1rem;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        padding-top: 2.2rem !important;
     }
 
     h1 {
@@ -239,7 +243,8 @@ hr {
     .header-caption {
         font-size: 10px;
         letter-spacing: 1.8px;
-        padding: 6px 12px;
+        padding: 7px 14px;
+        margin-bottom: 0.5rem;
     }
 
 }
@@ -286,7 +291,8 @@ halaman = [
     "Make a Wish"
 ]
 
-kolom_nav = st.columns(4)
+# Di layar sempit, 4 kolom tetap dipaksa sejajar supaya tidak menumpuk jelek
+kolom_nav = st.columns(4, gap="small")
 
 for kolom, nama in zip(kolom_nav, halaman):
     with kolom:
